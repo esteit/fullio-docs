@@ -45,11 +45,6 @@
         "shipped_today": 19,
         "problem": 2
       },
-      "returns": {
-        "received": 4,
-        "checking": 2,
-        "requires_action": 1
-      },
       "billing": {
         "current_period": {
           "amount": 8500000,
@@ -67,9 +62,11 @@
 
 `damaged`, `returned` и `blocked` являются разными измерениями и могут пересекаться. Их нельзя складывать для получения `total`.
 
+Поставки с типом «Возврат» учитываются в `inbounds`.
+
 ## 2.3. `dashboard.attention`
 
-Поддерживает `filter.type`, `pagination`. Типы: `product`, `inbound`, `order`, `problem`, `return`, `invoice`.
+Поддерживает `filter.type`, `pagination`. Типы: `product`, `inbound`, `order`, `problem`, `invoice`.
 
 ```json
 {
@@ -102,7 +99,7 @@
 
 ## 2.4. `dashboard.activity`
 
-Возвращает клиентские события: создание и изменение статуса товара, поставки, заказа, возврата, проблемы, начисления или счёта. Внутренние складские детали и пользователи склада не раскрываются.
+Возвращает клиентские события: создание и изменение статуса товара, поставки, заказа, проблемы, начисления или счёта. Внутренние складские детали и пользователи склада не раскрываются.
 
 Поддерживает `filter.type`, `filter.created_from`, `filter.created_to`, `pagination`.
 

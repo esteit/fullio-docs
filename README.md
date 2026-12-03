@@ -20,7 +20,6 @@ API работает через JSON-RPC 2.0. Компания определя�
 6. [Заказы](sections/06-orders.md)
 7. [Тикеты](sections/07-problems.md)
 8. [Файлы](sections/08-files.md)
-9. [Возвраты](sections/09-returns.md)
 10. [Биллинг](sections/10-billing.md)
 11. [Webhooks](sections/11-webhooks.md)
 

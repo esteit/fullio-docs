@@ -50,10 +50,9 @@ X-Fullio-Signature: sha256=4a1f...
 |---------------------|----------------|----------------------------------------------|
 | `product.updated`   | Товар          | `product.get`                                |
 | `inventory.updated` | Остаток товара | `inventory.get` по `entity.id` как ID товара |
-| `inbound.updated`   | Поставка       | `inbound.get`                                |
+| `inbound.updated`   | Поставка, включая возвраты | `inbound.get`                              |
 | `order.updated`     | Заказ          | `order.get`                                  |
 | `problem.updated`   | Проблема       | `problem.get`                                |
-| `return.updated`    | Возврат        | `return.get`                                 |
 | `invoice.updated`   | Счёт           | `invoice.get`                                |
 
 Одно событие означает, что сущность могла измениться. Оно не описывает конкретную
