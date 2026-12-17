@@ -1,68 +1,11 @@
-# 2. Dashboard
+# 2. Dashboard — оставшиеся требования
 
-## 2.1. Методы
+Метод `company.dashboard` описан в разделе «API Fullio → Компания» (`/api/company#company-dashboard`).
 
-| Метод                 | Назначение                                   |
-|-----------------------|----------------------------------------------|
-| `dashboard.summary`   | Получить основные показатели                 |
-| `dashboard.attention` | Получить объекты, требующие действия клиента |
-| `dashboard.activity`  | Получить последние события компании          |
+## Дополнения к сводке
 
-## 2.2. `dashboard.summary`
-
-Параметров нет. Метод возвращает счётчики только тех разделов, которые входят в этот API.
-
-```json
-{
-  "result": {
-    "summary": {
-      "inventory": {
-        "total": 12540,
-        "available": 10920,
-        "reserved": 1240,
-        "picked": 80,
-        "blocked": 300,
-        "damaged": 24
-      },
-      "products": {
-        "total": 420,
-        "active": 398,
-        "draft": 18,
-        "blocked": 4,
-        "low_stock": 12
-      },
-      "inbounds": {
-        "draft": 2,
-        "expected": 3,
-        "receiving": 1,
-        "problem": 1
-      },
-      "orders": {
-        "draft": 3,
-        "new": 14,
-        "in_progress": 37,
-        "ready_to_ship": 8,
-        "shipped_today": 19,
-        "problem": 2
-      },
-      "billing": {
-        "current_period": {
-          "amount": 8500000,
-          "currency": "RUB"
-        },
-        "unpaid_invoices": 2,
-        "overdue_invoices": 1
-      },
-      "requires_action": 6,
-      "generated_at": "2026-08-18T10:30:00Z"
-    }
-  }
-}
-```
-
-`damaged`, `returned` и `blocked` являются разными измерениями и могут пересекаться. Их нельзя складывать для получения `total`.
-
-Поставки с типом «Возврат» учитываются в `inbounds`.
+- Добавить в `billing` [суммы невыставленных услуг](10-billing.md#невыставленные-услуги) с НДС по валютам.
+- Согласовать порог низкого остатка для `products.low_stock`.
 
 ## 2.3. `dashboard.attention`
 
@@ -99,7 +42,7 @@
 
 ## 2.4. `dashboard.activity`
 
-Возвращает клиентские события: создание и изменение статуса товара, поставки, заказа, проблемы, начисления или счёта. Внутренние складские детали и пользователи склада не раскрываются.
+Возвращает клиентские события: создание и изменение статуса товара, поставки, заказа, проблемы или счёта. Внутренние складские детали и пользователи склада не раскрываются.
 
 Поддерживает `filter.type`, `filter.created_from`, `filter.created_to`, `pagination`.
 

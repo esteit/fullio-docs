@@ -53,7 +53,7 @@ X-Fullio-Signature: sha256=4a1f...
 | `inbound.updated`   | Поставка, включая возвраты | `inbound.get`                              |
 | `order.updated`     | Заказ          | `order.get`                                  |
 | `problem.updated`   | Проблема       | `problem.get`                                |
-| `invoice.updated`   | Счёт           | `invoice.get`                                |
+| `invoice.updated`   | Счёт           | `billing.invoice`                            |
 
 Одно событие означает, что сущность могла измениться. Оно не описывает конкретную
 операцию и не содержит частичное состояние. Интегратор всегда читает актуальную
